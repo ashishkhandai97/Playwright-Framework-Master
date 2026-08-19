@@ -1,0 +1,35 @@
+{
+  "name": "completeplaywrightframework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:qa": "cross-env NODE_ENV=qa npx playwright test --project=chromium --headed",
+    "test:prod": "cross-env NODE_ENV=prod npx playwright test",
+    "test:qa_login": "cross-env NODE_ENV=qa npx playwright test tests/archivedTests/login-fixture.spec.ts --project=chromium --headed",
+    "test:prod_login": "cross-env NODE_ENV=prod npx playwright test tests/archivedTests/login-fixture.spec.ts --project=chromium --ui",
+    "test:qa_Encryptedlogin": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/archivedTests/login-encryption.spec.ts --project=chromium --headed",
+    "test:qa_EncryptedDashboard": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/archivedTests/dashboard.spec.ts --project=chromium --headed",
+    "test:qa_EncryptedDashboard_Hooks": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/archivedTests/dashboard-fixture.spec.ts --project=chromium --headed",
+    "test:qa_LoginTests": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/testCases/loginCases.spec.ts --project=chromium --headed",
+    "test:qa_PIMTest": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/testCases/pimCases.spec.ts --project=chromium --headed",
+    "test:qa_LoginTest_PostBuild": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/testCases/loginCases.spec.ts --grep=@Build --project=chromium --headed",
+    "test:qa_InvalidLoginTest": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/testCases/loginCases.spec.ts --grep=@InvalidLoginTest --project=chromium --headed",
+    "test:qa_VisualTest": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/testCases/visualTestCases.spec.ts --grep=@VisualTest --project=chromium --headed",
+    "test:qa_VisualTest_Retry": "cross-env NODE_ENV=qa_encrypt npx playwright test tests/testCases/visualTestCases.spec.ts --grep=@VisualTest --project=chromium --headed --last-failed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^26.1.1",
+    "cross-env": "^10.1.0"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.4.2"
+  }
+}
